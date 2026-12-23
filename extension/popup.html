@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Browser Pilot</title>
+<link rel="stylesheet" href="ui.css">
+<body class="popup">
+<header>
+  <img src="icons/48.png" alt="">
+  <div><h1>Browser Pilot</h1><p id="state" class="muted" role="status">Checking…</p></div>
+  <button id="pause"></button>
+</header>
+<section id="agents"></section>
+<section><label for="name">Name of this browser profile<input id="name" maxlength="40" autocomplete="off" placeholder="Such as Work or Personal"></label></section>
+<section><details><summary>What agents can use</summary><p class="muted">Tabs and web pages are always included.</p><div id="capabilities"></div></details></section>
+<section><details><summary>Blocked sites</summary>
+  <label for="blocked" class="muted">Agents cannot open or read these. One per line, such as mybank.com.</label>
+  <textarea id="blocked" spellcheck="false"></textarea>
+  <button id="save" class="small">Save</button> <span id="saved" class="muted" role="status"></span>
+</details></section>
+<section id="forget" hidden><button id="forget-button">Withdraw approval</button> <p class="muted">Disconnects every agent. The next one has to ask you again.</p></section>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

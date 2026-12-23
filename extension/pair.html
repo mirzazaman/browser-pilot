@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Allow agent control?</title>
+<link rel="stylesheet" href="ui.css">
+<body>
+<main class="pair">
+  <img src="icons/128.png" alt="">
+  <h1><span id="client">An AI agent</span> wants to control this browser profile</h1>
+  <p>It is a program running on this computer. If you allow it, agents on this computer can:</p>
+  <ul>
+    <li><span>See the addresses and titles of your open tabs</span></li>
+    <li><span>Read the content of pages, including sites where you are signed in</span></li>
+    <li><span>Click, type and open pages for you</span></li>
+  </ul>
+  <p>Browser Pilot sends this only to that program, and only to do what you ask of it. The program may pass it on to the AI service it uses.</p>
+  <p class="muted">You can pause, block sites or withdraw this at any time from the toolbar button. Only allow it if you just started an agent.</p>
+  <div class="actions"><button id="deny">Don't allow</button><button id="allow" class="primary">Allow</button></div>
+</main>
+<script type="module" src="pair.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+:root { color-scheme: light dark; --bg:#fff; --card:#f6f5fa; --line:#e4e1ee; --text:#1b1826; --muted:#655f78; --accent:#6d28d9; --on-accent:#fff; --warn:#9a4a06; --ok:#15803d; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16141d; --card:#201d2b; --line:#353044; --text:#f0eef7; --muted:#aaa3bd; --accent:#a98bfa; --on-accent:#16141d; --warn:#f0a35a; --ok:#5fcf85; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, "Segoe UI", sans-serif; }
+h1 { font-size: 16px; margin: 0; } h2 { font-size: 13px; margin: 0 0 8px; color: var(--muted); font-weight: 600; }
+p { margin: 0; } .muted { color: var(--muted); font-size: 13px; }
+button { font: inherit; font-weight: 600; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button:hover { filter: brightness(.96); } button.small { padding: 3px 9px; font-size: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.popup { width: 340px; }
+.popup header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.popup header img { width: 28px; height: 28px; } .popup header div { flex: 1; min-width: 0; }
+.popup section { padding: 14px 16px; border-bottom: 1px solid var(--line); } .popup section:last-child { border: 0; }
+#state[data-kind=ok] { color: var(--ok); } #state[data-kind=paused] { color: var(--warn); }
+ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+li { display: flex; align-items: center; gap: 8px; } li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toggle { display: flex; align-items: center; gap: 12px; padding: 6px 0; cursor: pointer; } .toggle > span { flex: 1; } .toggle small { display: block; color: var(--muted); }
+.toggle input { appearance: none; width: 34px; height: 20px; margin: 0; border-radius: 10px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; flex: none; }
+.toggle input::after { content: ""; position: absolute; width: 14px; height: 14px; left: 3px; top: 3px; border-radius: 50%; background: var(--muted); transition: transform .15s; }
+.toggle input:checked { background: var(--accent); } .toggle input:checked::after { transform: translateX(14px); background: var(--on-accent); }
+textarea { width: 100%; min-height: 64px; margin-top: 8px; font: 13px/1.4 ui-monospace, Consolas, monospace; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: vertical; }
+label > input#name { display: block; width: 100%; margin: 6px 0 4px; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+summary { cursor: pointer; font-weight: 600; } details[open] summary { margin-bottom: 8px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.pair { padding: 28px 32px; display: grid; gap: 14px; } .pair img { width: 52px; height: 52px; margin-left: -6px; } .pair h1 { font-size: 21px; line-height: 1.3; text-wrap: balance; }
+.pair ul { gap: 6px; margin: 0; } .pair li { align-items: baseline; } .pair li::before { content: "•"; color: var(--accent); font-weight: 700; } .pair li span { white-space: normal; }
+.pair .actions { display: flex; gap: 10px; margin-top: 4px; } .pair .actions button { flex: 1; padding: 10px; }
+#forget p { margin-top: 6px; }

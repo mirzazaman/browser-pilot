@@ -1,0 +1,29 @@
+{
+  "name": "browser-pilot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Control your real Chrome or Edge from an AI agent: browser extension + Playwright MCP server",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "playwright-core": "^1.66.1",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node server/index.js",
+    "test": "node --test --test-concurrency=5 test/*.test.js",
+    "icons": "node scripts/make-icons.js",
+    "store": "node scripts/build-store.js",
+    "store:images": "node scripts/make-store-images.js"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.4"
+  },
+  "license": "MIT",
+  "repository": "github:mirzazaman/browser-pilot"
+}

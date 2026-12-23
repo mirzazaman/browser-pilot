@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Pilot",
+  "version": "1.0.0",
+  "description": "Lets your AI agent control this browser through Playwright. Local only, with a pause button.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmeg69BMBTIKbmvA75KMY7cMO13UfHGu3V0Umma5H/W12iLQR2faXNL3J+Ym/n1C1L5meHaccKnx/ByLmiX4OAxuNiwW6HuUvWhHI5d9rsMv/ePzvqFw2U4Ghi+Ke5t7r5gPOH4+OTOlCHPObiSTeRJFSSbRPR+iXlmCZ7iy/RithneHJEi7bDs7JytR2JuPyfbIrYF7LKuO3CZvQwGY+6/W5iOGgPniwFzuJ7AskjC3oPkOZfSsNi9a73Rx/XzznNKGTFrVCNshPOZwkjn7kjTREzMt4bPqrrjArQfAkRqx/6GooWZvQq7bMx/QUJ/ZWUS4+YnQvHsAOQYio6iBqUwIDAQAB",
+  "minimum_chrome_version": "125",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Browser Pilot",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "alarms",
+    "bookmarks",
+    "browsingData",
+    "contentSettings",
+    "cookies",
+    "debugger",
+    "downloads",
+    "history",
+    "management",
+    "sessions",
+    "storage",
+    "tabGroups",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
