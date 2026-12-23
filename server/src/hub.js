@@ -93,7 +93,7 @@ export class Hub {
     if (this.pilots.size === 1) {
       const [id, pilot] = [...this.pilots][0];
       this.selected = id;
-      pilot.news.push(`Working in the Chrome profile "${pilot.name}".`);
+      pilot.news.push(`Working in the Chrome profile ${pilot.label}.`);
       return pilot;
     }
     if (this.pilots.size) throw new Error(`Several Chrome profiles are connected: ${this.names()}. Choose one with the profiles tool (action "select"). If the task does not make clear which, ask the user.`);
@@ -101,12 +101,13 @@ export class Hub {
     throw new Error('Chrome is not connected. Chrome may be closed (call status with launch_chrome: true, or profiles with action "open"), the Browser Pilot extension may not be installed in this profile, or the user may have paused it from its toolbar button. If opening Chrome does not help, tell the user.');
   }
 
-  names() { return [...this.pilots.values()].map((p) => `"${p.name}"`).join(", "); }
+  names() { return [...this.pilots.values()].map((p) => p.label).join(", "); }
 
+  /** Takes the name from the extension, the browser's own name or the id. */
   select(name) {
     const wanted = name.trim().toLowerCase();
-    const matches = [...this.pilots].filter(([id, p]) => p.name.toLowerCase() === wanted || id === name);
-    if (matches.length > 1) throw new Error(`Several profiles are called "${name}". Use the id from the profiles list instead.`);
+    const matches = [...this.pilots].filter(([id, p]) => id === wanted || [p.name, p.browserName].some((n) => n?.toLowerCase() === wanted));
+    if (matches.length > 1) throw new Error(`Several profiles are called "${name}": ${matches.map(([id, p]) => `${p.label} is ${id}`).join(", ")}. Use the id from the profiles list instead.`);
     if (!matches.length) throw new Error(`No connected profile is called "${name}". Connected: ${this.names() || "none"}.`);
     [[this.selected]] = matches;
     return matches[0][1];

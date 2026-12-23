@@ -47,6 +47,10 @@ export class Pilot {
   }
 
   get name() { return this.link.info?.name ?? "Chrome"; }
+  /** What the browser calls this profile, if the user gave it another name in the extension. */
+  get browserName() { const name = this.link.browserProfile?.name; return name && name !== this.name ? name : undefined; }
+  /** Both names, so that neither the agent nor the user has to know which one is meant. */
+  get label() { return this.browserName ? `"${this.name}" (${this.link.browserProfile.browser} calls it "${this.browserName}")` : `"${this.name}"`; }
 
   api(method, params) { return this.link.call(method, params); }
 

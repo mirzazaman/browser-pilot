@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
@@ -53,6 +53,28 @@ test("websites, fake extensions and extensions with another key are turned away"
   assert.equal(await outcome("https://evil.example", hello), "refused");
   assert.equal(await outcome(EXTENSION_ORIGIN, hello), "closed");
   assert.equal(await outcome(EXTENSION_ORIGIN, { type: "ready", info: { name: "x" } }), "closed");
+});
+
+test("a renamed profile is also found by the name that Chrome gives it", async () => {
+  const chromeName = await until(async () => {
+    const state = JSON.parse(await readFile(join(work.profile, "Local State"), "utf8").catch(() => "{}"));
+    return state.profile?.info_cache?.Default?.name;
+  }, "Chrome's own profile name", 30_000);
+  const other = await startAgent("names", home, PORT, { CHROME_PILOT_USER_DATA: work.profile });
+  try {
+    const list = await until(async () => { const l = JSON.parse(await other.ok("profiles")).connected; return l.length === 2 && l; }, "both profiles", 20_000);
+    assert.equal(list.find((p) => p.name === "Work").browserName, chromeName);
+    assert.equal(list.find((p) => p.name === "Personal").browserName, undefined);
+    assert.ok((await other.ok("profiles", { action: "select", name: chromeName.toUpperCase() })).includes(`"Work" (Chrome calls it "${chromeName}")`));
+    await other.ok("profiles", { action: "select", name: "Work" });
+    // Two different accounts that answer to one name: never guess.
+    await personal.popup({ type: "rename", name: chromeName });
+    assert.match(await other.fails("profiles", { action: "select", name: chromeName }), /Several profiles are called/);
+    await other.ok("profiles", { action: "select", name: list.find((p) => p.name === "Personal").id });
+  } finally {
+    await personal.popup({ type: "rename", name: "Personal" });
+    await other.close();
+  }
 });
 
 test("says so when the profile in use is closed", async () => {

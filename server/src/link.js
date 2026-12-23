@@ -36,6 +36,7 @@ export const getKey = () => (key ??= (async () => {
 export class ProfileLink extends EventEmitter {
   #socket; #port; #nonce = randomBytes(32).toString("hex"); #peerNonce = null; #authenticated = false; #nextId = 1; #pending = new Map();
   installId = null;
+  browserProfile = null; // { browser, name, directory } as the browser itself knows it, when it could be found
   info = null;
   awaitingApproval = false;
 
@@ -92,7 +93,8 @@ export class ProfileLink extends EventEmitter {
       await saveApproved(this.installId, message.key);
       this.#authenticate(message.key);
     } else if (message.type === "ready" && this.#authenticated) {
-      const chromeName = (await profileOfInstall(this.installId, this.extensionId))?.name;
+      this.browserProfile = await profileOfInstall(this.installId, this.extensionId);
+      const chromeName = this.browserProfile?.name;
       if (chromeName) this.#send({ type: "name", name: chromeName });
       this.info = { ...message.info, name: message.info.name || chromeName || this.fallbackName };
       this.emit("ready");

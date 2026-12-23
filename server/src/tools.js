@@ -119,7 +119,7 @@ export function defineTools(hub) {
   }, async ({ launch_chrome }) => {
     await hub.waitForProfiles(launch_chrome ? 5000 : 15_000); // it may be open already, and just not found yet
     if (launch_chrome && !hub.pilots.size) { await launchBrowser(); await hub.waitForProfiles(40_000); }
-    if (hub.pilots.size > 1 && !hub.selected) return json({ connected: true, profiles: [...hub.pilots.values()].map((p) => p.name), next: "Choose one with the profiles tool." });
+    if (hub.pilots.size > 1 && !hub.selected) return json({ connected: true, profiles: [...hub.pilots.values()].map((p) => p.label), next: "Choose one with the profiles tool." });
     const pilot = await hub.pilot(1000);
     const settings = await pilot.api("settings.get");
     return json({ connected: true, profile: pilot.name, chrome: /Chrome\/([\d.]+)/.exec(pilot.link.info.userAgent)?.[1], currentTab: pilot.current, controlledTabs: [...pilot.tabs.keys()], allowed: settings.capabilities, blockedSites: settings.blocked });
@@ -131,7 +131,7 @@ export function defineTools(hub) {
     if (a.action === "select") {
       need(a, "name");
       await hub.waitForProfiles();
-      return text(`Now working in the profile "${hub.select(a.name).name}".`);
+      return text(`Now working in the profile ${hub.select(a.name).label}.`);
     }
     const label = (p) => `${p.name} (${p.browser})`;
     const onComputer = await listProfiles();
@@ -151,7 +151,7 @@ export function defineTools(hub) {
     }
     await hub.waitForProfiles(8000);
     return json({
-      connected: [...hub.pilots].map(([id, p]) => ({ name: p.name, id, current: id === hub.selected })),
+      connected: [...hub.pilots].map(([id, p]) => ({ name: p.name, browserName: p.browserName, id, current: id === hub.selected })),
       onThisComputer: onComputer.map(label),
       note: "A profile connects when it is open and has the Browser Pilot extension.",
     });
